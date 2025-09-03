@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Page Navigation</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-white flex items-center justify-center min-h-screen;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Home Page -->
+    <div id="homePage" class="flex flex-col items-center space-y-8">
+        <h1 class="text-6xl font-normal text-black tracking-wide">home page</h1>
+        <button id="enterBtn" class="bg-gray-200 text-black px-12 py-4 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 text-3xl">
+            enter
+        </button>
+    </div>
+
+    <!-- Hello Page (initially hidden) -->
+    <div id="helloPage" class="hidden flex-col items-center space-y-8">
+        <h1 class="text-6xl font-normal text-black tracking-wide">hello</h1>
+        <button id="backBtn" class="bg-gray-200 text-black px-12 py-4 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 text-3xl">
+            back
+        </button>
+    </div>
+
+    <script>
+        // Get references to the HTML elements
+        const homePage = document.getElementById('homePage');
+        const helloPage = document.getElementById('helloPage');
+        const enterBtn = document.getElementById('enterBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        // Function to show the home page and hide the hello page
+        function showHomePage() {
+            homePage.classList.remove('hidden');
+            helloPage.classList.add('hidden');
+        }
+
+        // Function to show the hello page and hide the home page
+        function showHelloPage() {
+            homePage.classList.add('hidden');
+            helloPage.classList.remove('hidden');
+        }
+
+        // Add event listeners to the buttons
+        enterBtn.addEventListener('click', showHelloPage);
+        backBtn.addEventListener('click', showHomePage);
+    </script>
+
+</body>
+</html>
